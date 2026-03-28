@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Air Max Pulse - Giày thể thao chính hãng tại KICK STORE">
+  <title>Air Max Pulse | KICK STORE</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="product-detail.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">👟</div>
+          KICK STORE
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="index.html#categories">Danh mục</a></li>
+          <li><a href="index.html#products">Sản phẩm</a></li>
+          <li><a href="index.html#features">Dịch vụ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="nav-btn" aria-label="Tìm kiếm">🔍</button>
+          <button class="nav-btn" onclick="toggleCart()" aria-label="Giỏ hàng" id="cartBtn">
+            🛒
+            <span class="cart-count" id="cartCount" style="display:none">0</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-section">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Trang chủ</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="index.html#products">Giày thể thao</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Air Max Pulse</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="product-detail">
+    <div class="container">
+      <div class="pd-grid">
+
+        <!-- LEFT: Images -->
+        <div class="pd-gallery">
+          <div class="pd-main-image" id="mainImage">
+            <span class="pd-badge sale">Giảm 16%</span>
+            <img src="images/shoe_running.png" alt="Air Max Pulse" id="mainImg">
+            <button class="pd-zoom-btn" id="zoomBtn">🔍</button>
+          </div>
+          <div class="pd-thumbs">
+            <div class="pd-thumb active" onclick="changeImage(this, 'images/shoe_running.png')">
+              <img src="images/shoe_running.png" alt="Góc 1">
+            </div>
+            <div class="pd-thumb" onclick="changeImage(this, 'images/shoe_sneaker_red.png')">
+              <img src="images/shoe_sneaker_red.png" alt="Góc 2">
+            </div>
+            <div class="pd-thumb" onclick="changeImage(this, 'images/shoe_sneaker_grey.png')">
+              <img src="images/shoe_sneaker_grey.png" alt="Góc 3">
+            </div>
+            <div class="pd-thumb" onclick="changeImage(this, 'images/shoe_sneaker_blue.png')">
+              <img src="images/shoe_sneaker_blue.png" alt="Góc 4">
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="pd-info">
+          <div class="pd-brand-row">
+            <span class="pd-brand">SPORTX</span>
+            <span class="pd-sku">SKU: KS-2026-001</span>
+          </div>
+
+          <h1 class="pd-title">Air Max Pulse</h1>
+
+          <div class="pd-rating-row">
+            <div class="pd-stars">★★★★★</div>
+            <span class="pd-rating-text">4.8</span>
+            <span class="pd-review-count">(234 đánh giá)</span>
+            <span class="pd-divider">|</span>
+            <span class="pd-sold">Đã bán 1.2K+</span>
+          </div>
+
+          <div class="pd-price-box">
+            <div class="pd-price-row">
+              <span class="pd-price-new">2.890.000đ</span>
+              <span class="pd-price-old">3.450.000đ</span>
+              <span class="pd-discount-tag">-16%</span>
+            </div>
+            <p class="pd-price-note">Đã bao gồm VAT. Miễn phí vận chuyển cho đơn từ 500K</p>
+          </div>
+
+          <!-- Color -->
+          <div class="pd-option-group">
+            <label class="pd-label">Màu sắc: <strong id="colorName">Đen / Cam</strong></label>
+            <div class="pd-colors">
+              <button class="pd-color active" data-color="Đen / Cam" style="background: linear-gradient(135deg, #1A1A2E, #FF6B35);" onclick="selectColor(this)"></button>
+              <button class="pd-color" data-color="Trắng / Xám" style="background: linear-gradient(135deg, #FFFFFF, #ADB5BD);" onclick="selectColor(this)"></button>
+              <button class="pd-color" data-color="Đỏ / Đen" style="background: linear-gradient(135deg, #E74C3C, #1A1A2E);" onclick="selectColor(this)"></button>
+              <button class="pd-color" data-color="Xanh / Trắng" style="background: linear-gradient(135deg, #3498DB, #FFFFFF);" onclick="selectColor(this)"></button>
+            </div>
+          </div>
+
+          <!-- Size -->
+          <div class="pd-option-group">
+            <label class="pd-label">Kích cỡ: <strong id="sizeName">Chọn size</strong></label>
+            <div class="pd-sizes">
+              <button class="pd-size" onclick="selectSize(this)">38</button>
+              <button class="pd-size" onclick="selectSize(this)">39</button>
+              <button class="pd-size active" onclick="selectSize(this)">40</button>
+              <button class="pd-size" onclick="selectSize(this)">41</button>
+              <button class="pd-size" onclick="selectSize(this)">42</button>
+              <button class="pd-size" onclick="selectSize(this)">43</button>
+              <button class="pd-size disabled">44</button>
+            </div>
+            <a href="#" class="pd-size-guide">📏 Hướng dẫn chọn size</a>
+          </div>
+
+          <!-- Quantity -->
+          <div class="pd-option-group">
+            <label class="pd-label">Số lượng:</label>
+            <div class="pd-quantity">
+              <button class="pd-qty-btn" onclick="changeQty(-1)">−</button>
+              <input type="number" class="pd-qty-input" id="qtyInput" value="1" min="1" max="10">
+              <button class="pd-qty-btn" onclick="changeQty(1)">+</button>
+              <span class="pd-stock">Còn 23 sản phẩm</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pd-actions">
+            <button class="pd-btn-cart" onclick="addToCartDetail()">
+              🛒 Thêm vào giỏ hàng
+            </button>
+            <button class="pd-btn-buy" onclick="buyNow()">
+              ⚡ Mua ngay
+            </button>
+          </div>
+
+          <div class="pd-extra-actions">
+            <button class="pd-wishlist-btn">♡ Yêu thích</button>
+            <button class="pd-share-btn">↗ Chia sẻ</button>
+          </div>
+
+          <!-- Guarantees -->
+          <div class="pd-guarantees">
+            <div class="pd-guarantee">
+              <span>✅</span> Chính hãng 100%
+            </div>
+            <div class="pd-guarantee">
+              <span>🔄</span> Đổi trả 30 ngày
+            </div>
+            <div class="pd-guarantee">
+              <span>🚚</span> Giao hàng 2-3 ngày
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT TABS -->
+      <div class="pd-tabs-section">
+        <div class="pd-tabs">
+          <button class="pd-tab active" onclick="switchTab(this, 'desc')">Mô tả sản phẩm</button>
+          <button class="pd-tab" onclick="switchTab(this, 'specs')">Thông số kỹ thuật</button>
+          <button class="pd-tab" onclick="switchTab(this, 'reviews')">Đánh giá (234)</button>
+        </div>
+
+        <div class="pd-tab-content active" id="tab-desc">
+          <h3>Giới thiệu Air Max Pulse</h3>
+          <p>Air Max Pulse mang đến cảm giác êm ái tuyệt đối với công nghệ đệm khí tiên tiến. Phần upper sử dụng chất liệu mesh thoáng khí, kết hợp với đế ngoài cao su bền bỉ, mang đến sự thoải mái và hỗ trợ tối ưu cho mọi hoạt động.</p>
+          <ul>
+            <li>Công nghệ đệm khí Air Max cho cảm giác êm ái</li>
+            <li>Upper mesh thoáng khí, nhẹ nhàng</li>
+            <li>Đế ngoài cao su bền bỉ, bám tốt</li>
+            <li>Thiết kế hiện đại, phù hợp cả thể thao và thời trang</li>
+            <li>Lớp lót mềm mại, ôm chân thoải mái</li>
+          </ul>
+        </div>
+
+        <div class="pd-tab-content" id="tab-specs">
+          <table class="pd-specs-table">
+            <tr><td>Thương hiệu</td><td>SportX</td></tr>
+            <tr><td>Xuất xứ</td><td>Việt Nam</td></tr>
+            <tr><td>Chất liệu upper</td><td>Mesh + Synthetic</td></tr>
+            <tr><td>Chất liệu đế</td><td>Cao su + EVA</td></tr>
+            <tr><td>Công nghệ</td><td>Air Max Cushioning</td></tr>
+            <tr><td>Trọng lượng</td><td>~320g (size 42)</td></tr>
+            <tr><td>Kiểu dáng</td><td>Low-top</td></tr>
+            <tr><td>Phù hợp</td><td>Chạy bộ, Gym, Đi bộ, Thời trang</td></tr>
+          </table>
+        </div>
+
+        <div class="pd-tab-content" id="tab-reviews">
+          <div class="pd-review">
+            <div class="pd-review-header">
+              <div class="pd-reviewer-avatar">NH</div>
+              <div>
+                <strong>Nguyễn Hùng</strong>
+                <div class="pd-review-stars">★★★★★</div>
+              </div>
+              <span class="pd-review-date">2 ngày trước</span>
+            </div>
+            <p>Giày rất đẹp, đúng size, đệm êm. Giao hàng nhanh, đóng gói cẩn thận. Sẽ mua thêm màu khác!</p>
+          </div>
+          <div class="pd-review">
+            <div class="pd-review-header">
+              <div class="pd-reviewer-avatar">TL</div>
+              <div>
+                <strong>Trần Linh</strong>
+                <div class="pd-review-stars">★★★★☆</div>
+              </div>
+              <span class="pd-review-date">1 tuần trước</span>
+            </div>
+            <p>Chất lượng rất tốt so với tầm giá. Chạy bộ rất êm, thoáng khí. Chỉ hơi chật ở phần mũi giày, nên lấy lên 0.5 size.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><div class="logo-icon">👟</div> KICK STORE</a>
+          <p>Cửa hàng giày thể thao chính hãng hàng đầu Việt Nam.</p>
+          <div class="footer-socials">
+            <a href="#">📘</a><a href="#">📸</a><a href="#">▶️</a><a href="#">🎵</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Sản phẩm</h4><ul><li><a href="#">Giày chạy bộ</a></li><li><a href="#">Giày bóng rổ</a></li><li><a href="#">Sneaker</a></li></ul></div>
+        <div class="footer-col"><h4>Hỗ trợ</h4><ul><li><a href="#">Hướng dẫn mua hàng</a></li><li><a href="#">Chính sách đổi trả</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div class="footer-col"><h4>Liên hệ</h4><ul><li><a href="#">📍 123 Nguyễn Huệ, Q.1</a></li><li><a href="#">📞 1900 xxxx</a></li><li><a href="#">✉️ info@kickstore.vn</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 KICK STORE. All rights reserved.</p><p>Designed with ♥</p></div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✓</span>
+    <span class="toast-text"></span>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="product-detail.js"></script>
+</body>
+</html>
